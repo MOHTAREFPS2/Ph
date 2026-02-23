@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure in Medicine - MCQ</title>
+
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Pressure in Medicine - MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+{
+question: "1. What is the relationship between absolute pressure and gauge pressure?",
+options: [
+"A) absolute pressure = gauge pressure + atmospheric pressure",
+"B) absolute pressure = gauge pressure - atmospheric pressure",
+"C) absolute pressure = gauge pressure * atmospheric pressure",
+"D) absolute pressure = gauge pressure / atmospheric pressure"
+],
+answer: 0,
+explanation: "Absolute pressure is the sum of gauge pressure and atmospheric pressure."
+},
+{
+question: "2. What happens to the volume of air in the lungs when a diver descends to a greater depth?",
+options: [
+"A) Increases",
+"B) Decreases",
+"C) Remains constant",
+"D) Fluctuates"
+],
+answer: 1,
+explanation: "According to Boyle's law, if the absolute pressure is doubled, the volume is halved."
+},
+{
+question: "3. What diameter of the cornea does the Goldmann applanation tonometer flatten to measure IOP?",
+options: [
+"A) 2.5 mm",
+"B) 3.06 mm",
+"C) 4.0 mm",
+"D) 5.0 mm"
+],
+answer: 1,
+explanation: "Goldmann applanation tonometer measures the required force to flatten an area of the cornea of 3.06 mm diameter."
+},
+{
+question: "4. Which principle underlies the technique of applanation tonometry?",
+options: [
+"A) Boyle's Law",
+"B) Pascal's Principle",
+"C) Imbert-Fick Principle",
+"D) Bernoulli's Principle"
+],
+answer: 2,
+explanation: "Eye pressure measurement by flattening is based on the Imbert-Fick principle."
+},
+{
+question: "5. What does a higher force required for flattening indicate in applanation tonometry?",
+options: [
+"A) Normal eye pressure",
+"B) Lower eye pressure",
+"C) Higher eye pressure",
+"D) Increased corneal flexibility"
+],
+answer: 2,
+explanation: "The more pressure required to flatten the cornea, the higher the eye pressure."
+},
+{
+question: "6. In men with prostate obstruction, what might the bladder pressure exceed?",
+options: [
+"A) 50 cmH2O",
+"B) 75 cmH2O",
+"C) 100 cmH2O",
+"D) 125 cmH2O"
+],
+answer: 2,
+explanation: "For men who suffer from prostate obstruction it may be over 100 cmH2O."
+},
+{
+question: "7. How can bladder pressure be measured?",
+options: [
+"A) By using an external pressure gauge",
+"B) By inserting a catheter with a pressure sensor through the urethra",
+"C) By measuring abdominal pressure externally",
+"D) By using an ultrasound"
+],
+answer: 1,
+explanation: "It can be measured by passing a catheter with a pressure sensor into the bladder through the urethra."
+},
+{
+question: "8. If your lungs have an initial volume of 6 liters at sea level, what will happen at 10 meters depth?",
+options: [
+"A) Increase to 12 liters",
+"B) Decrease to 3 liters",
+"C) Remain at 6 liters",
+"D) Decrease to 1 liter"
+],
+answer: 1,
+explanation: "At 10m depth the pressure is 2 atm. Using P1V1 = P2V2 → 1×6 = 2×V2 → V2 = 3 L."
+},
+{
+question: "9. What will likely happen if you cannot equalize middle ear pressure while diving?",
+options: [
+"A) You will feel fine",
+"B) The eardrum will rupture",
+"C) You will ascend safely",
+"D) You will experience dizziness"
+],
+answer: 1,
+explanation: "A pressure difference across the eardrum can cause rupture."
+},
+{
+question: "10. What is the primary purpose of Hyperbaric Oxygen Therapy?",
+options: [
+"A) To reduce carbon dioxide levels",
+"B) To increase oxygen concentration in blood",
+"C) To eliminate nitrogen",
+"D) To cool the body"
+],
+answer: 1,
+explanation: "Its purpose is to increase oxygen concentration in the blood and aid healing."
+},
+{
+question: "11. Which condition is treated with HOT because the bacillus cannot survive in oxygen?",
+options: [
+"A) Carbon monoxide poisoning",
+"B) Gas gangrene",
+"C) Deep vein thrombosis",
+"D) Asthma"
+],
+answer: 1,
+explanation: "The bacillus that causes gas gangrene cannot survive in oxygen."
+},
+{
+question: "12. What is the mechanism of HOT?",
+options: [
+"A) Decreasing blood pressure",
+"B) Increasing oxygen in bloodstream",
+"C) Enhancing CO2 removal",
+"D) Boosting nitrogen levels"
+],
+answer: 1,
+explanation: "It increases oxygen levels in the bloodstream promoting healing."
+},
+{
+question: "13. Why is HOT beneficial in carbon monoxide poisoning?",
+options: [
+"A) Distracts patient",
+"B) Reduces oxygen need",
+"C) Displaces CO from hemoglobin",
+"D) Suppresses immunity"
+],
+answer: 2,
+explanation: "Increasing O2 partial pressure helps displace carbon monoxide from hemoglobin."
+},
+{
+question: "14. How does HOT help in CO poisoning?",
+options: [
+"A) Detoxifies CO",
+"B) Increases oxygen partial pressure",
+"C) Replaces CO in hemoglobin directly",
+"D) Decreases CO in air"
+],
+answer: 1,
+explanation: "It increases oxygen partial pressure allowing enough oxygen to dissolve in plasma."
+},
+{
+question: "15. In cancer treatment, how is HOT applied?",
+options: [
+"A) Oxygen mask",
+"B) Transparent plastic tank",
+"C) Oxygen injection",
+"D) Hyperbaric chamber"
+],
+answer: 1,
+explanation: "HOT with radiation is given in a transparent plastic tank."
+}
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+const card = document.createElement("div");
+card.className = "question-card";
+
+const title = document.createElement("p");
+title.className = "question-text";
+title.innerText = item.question;
+card.appendChild(title);
+
+const optionsContainer = document.createElement("div");
+
+item.options.forEach((opt, i) => {
+const label = document.createElement("label");
+label.className = "option-label";
+
+const input = document.createElement("input");
+input.type = "radio";
+input.name = "q" + index;
+
+input.onclick = () => {
+card.querySelectorAll("input").forEach(inp => inp.disabled = true);
+
+card.querySelectorAll(".option-label").forEach((lbl, idx) => {
+if (idx === item.answer) lbl.classList.add("correct-ans");
+if (idx === i && i !== item.answer) lbl.classList.add("wrong-ans");
+});
+
+const exp = document.createElement("div");
+exp.className = "explanation-box";
+exp.innerText = "Exp: " + item.explanation;
+card.appendChild(exp);
+};
+
+label.appendChild(input);
+label.appendChild(document.createTextNode(" " + opt));
+optionsContainer.appendChild(label);
+});
+
+card.appendChild(optionsContainer);
+quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>

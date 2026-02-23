@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics of Cardiovascular System - MCQ</title>
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Physics of Cardiovascular System - MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "1. If the pressure in a typical artery is 90 mmHg and the radius is 0.5 cm, what is the tension in the wall of the artery?",
+        options: [
+            "A) 60000 dyne/cm",
+            "B) 45000 dyne/cm",
+            "C) 18000 dyne/cm",
+            "D) 75000 dyne/cm"
+        ],
+        answer: 0,
+        explanation: "Based on the typical pressure and tensions table, a typical artery with P=90 mmHg and R=0.5 cm has a tension of 60,000 dyne/cm."
+    },
+    {
+        question: "2. If cholesterol buildup leads to a decrease in artery radius, what happens to blood velocity?",
+        options: [
+            "A) It decreases",
+            "B) It remains constant",
+            "C) It increases",
+            "D) It stops"
+        ],
+        answer: 2,
+        explanation: "With cholesterol buildup, artery radius decreases, leading to increased blood velocity in restricted areas according to the continuity equation."
+    },
+    {
+        question: "3. When arteriosclerosis causes a decrease in radius in the arteries, what must occur to maintain the same flow rate (Q)?",
+        options: [
+            "A) Decrease in pressure gradient",
+            "B) Increase in pressure gradient",
+            "C) Increase in blood viscosity",
+            "D) Decrease in heart rate"
+        ],
+        answer: 1,
+        explanation: "As the area decreases, increased blood velocity results in elevated pressure gradients, necessitating enhanced cardiac output."
+    },
+    {
+        question: "4. How is the kinetic energy of blood related to potential energy in terms of pressure?",
+        options: [
+            "A) Kinetic energy is independent of pressure",
+            "B) Kinetic energy converts to potential energy as pressure increases",
+            "C) Kinetic energy always exceeds potential energy",
+            "D) Potential energy is always higher than kinetic energy"
+        ],
+        answer: 1,
+        explanation: "According to Bernoulli's principle, an increase in kinetic energy is obtained by a reduction in potential energy (pressure), and it converts back as velocity reduces."
+    },
+    {
+        question: "5. According to Poiseuille's law, if the pressure difference is doubled, what happens to the flow rate?",
+        options: [
+            "A) It stays the same",
+            "B) It halves",
+            "C) It doubles",
+            "D) It quadruples"
+        ],
+        answer: 2,
+        explanation: "In Poiseuille's law, flow rate is directly proportional to the pressure difference. If pressure difference doubles, flow rate doubles."
+    },
+    {
+        question: "6. What effect does increasing the radius of a vessel have on blood flow rate, according to Poiseuille's law?",
+        options: [
+            "A) It decreases the flow rate",
+            "B) It increases the flow rate by a factor of 16 if the radius is doubled",
+            "C) It does not affect flow rate",
+            "D) It increases the flow rate by a factor of 4"
+        ],
+        answer: 1,
+        explanation: "Flow rate varies directly with the fourth power of the radius (R^4). Doubling the radius increases the flow by 2^4, which is 16 times."
+    },
+    {
+        question: "7. What pressure is needed for blood to flow through an obstructed artery compared to a normal artery?",
+        options: [
+            "A) Lower pressure",
+            "B) The same pressure",
+            "C) Higher pressure",
+            "D) No pressure needed"
+        ],
+        answer: 2,
+        explanation: "A higher pressure is needed for the obstructed artery to maintain the same flow rate due to increased resistance and turbulent flow."
+    },
+    {
+        question: "8. What is the total work (W) done by the heart in joules when pumping 80 ml of blood?",
+        options: [
+            "A) 0.5 J",
+            "B) 1.1 J",
+            "C) 2.0 J",
+            "D) 3.2 J"
+        ],
+        answer: 1,
+        explanation: "The work done by the heart pumping 80 ml of blood at an average pressure of 10 cmHg is calculated as 1.1 Joules."
+    },
+    {
+        question: "9. How does hypertension affect the workload of the heart?",
+        options: [
+            "A) It decreases muscle tension",
+            "B) It increases muscle tension in proportion to pressure",
+            "C) It has no effect on workload",
+            "D) It reduces the volume of blood pumped"
+        ],
+        answer: 1,
+        explanation: "High blood pressure causes an increase in muscle tension (T=PR). As pressure increases, the work done by the heart also rises."
+    },
+    {
+        question: "10. If the radius of the heart is doubled, according to Laplace's law, what must happen to the tension in the heart muscle?",
+        options: [
+            "A) It must remain the same",
+            "B) It must be halved",
+            "C) It must be doubled",
+            "D) It must be tripled"
+        ],
+        answer: 2,
+        explanation: "According to Laplace's Law (T=PR), if the radius (R) is doubled, the tension (T) must also double to maintain the same internal pressure."
+    },
+    {
+        question: "11. What condition leads to increased heart muscle tension according to Laplace's law?",
+        options: [
+            "A) Bradycardia",
+            "B) Hypertension",
+            "C) Aneurysm",
+            "D) Arrhythmia"
+        ],
+        answer: 1,
+        explanation: "Hypertension (high blood pressure) causes a direct increase in muscle tension as per Laplace's law."
+    },
+    {
+        question: "12. If the radius of the heart is doubled, what must happen to the muscle tension to maintain the same pressure?",
+        options: [
+            "A) It must be halved",
+            "B) It remains unchanged",
+            "C) It must be doubled",
+            "D) It must be tripled"
+        ],
+        answer: 2,
+        explanation: "Laplace's Law states T=PR. Maintaining the same pressure (P) while doubling the radius (R) means the tension (T) must be doubled."
+    },
+    {
+        question: "13. Which condition commonly leads to heart enlargement (cardiomegaly)?",
+        options: [
+            "A) Hypotension",
+            "B) Anemia",
+            "C) Hypertension",
+            "D) Bradycardia"
+        ],
+        answer: 2,
+        explanation: "Hypertension causes the heart to pump harder against high pressure, often leading to heart enlargement over time."
+    },
+    {
+        question: "14. How does heart enlargement generally affect circulatory efficiency?",
+        options: [
+            "A) It improves overall circulation",
+            "B) It has no effect on circulation",
+            "C) It reduces the ability to provide adequate circulation",
+            "D) It increases the capacity of the heart without consequences"
+        ],
+        answer: 2,
+        explanation: "Heart enlargement causes muscle fibers to stretch and lose elasticity, reducing contractility and lowering overall circulatory efficiency."
+    }
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const title = document.createElement("p");
+    title.className = "question-text";
+    title.innerText = item.question;
+    card.appendChild(title);
+
+    const optionsContainer = document.createElement("div");
+
+    item.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + index;
+
+        input.onclick = () => {
+            const allInputs = card.querySelectorAll("input");
+            allInputs.forEach(inp => inp.disabled = true);
+
+            const oldExp = card.querySelector(".explanation-box");
+            if (oldExp) oldExp.remove();
+
+            const allLabels = card.querySelectorAll(".option-label");
+            
+            allLabels.forEach((lbl, lblIndex) => {
+                if (lblIndex === item.answer) {
+                    lbl.classList.add("correct-ans");
+                }
+                if (lblIndex === i && i !== item.answer) {
+                    lbl.classList.add("wrong-ans");
+                }
+            });
+
+            const exp = document.createElement("div");
+            exp.className = "explanation-box";
+            exp.innerText = "Exp: " + item.explanation;
+            card.appendChild(exp);
+        };
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + opt));
+        optionsContainer.appendChild(label);
+    });
+
+    card.appendChild(optionsContainer);
+    quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>

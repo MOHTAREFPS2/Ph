@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics of Skeleton - Complete MCQ</title>
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Physics of Skeleton - Complete MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "1. What happens to osteocytes if they die?",
+        options: ["They regenerate", "Bone loses strength", "Continue normally", "Cause chemical reactions"],
+        answer: 1,
+        explanation: "If osteocytes die, bone loses strength and vitality."
+    },
+    {
+        question: "2. Continuous destruction and rebuilding of bone is called?",
+        options: ["Bone conservation", "Bone healing", "Bone remodeling", "Bone growth"],
+        answer: 2,
+        explanation: "Bone remodeling is the process of osteoclast destruction and osteoblast formation."
+    },
+    {
+        question: "3. Ossicles in the middle ear are important for?",
+        options: ["Producing sound", "Protecting brain", "Sound transmission", "Storing minerals"],
+        answer: 2,
+        explanation: "They act as levers transmitting sound vibrations."
+    },
+    {
+        question: "4. Purpose of injecting radioactive fluorine (14F)?",
+        options: ["Strengthen bones", "Identify bone tumors", "Increase density", "Treat osteoporosis"],
+        answer: 1,
+        explanation: "Radioactive fluorine accumulates in tumor regions for detection."
+    },
+    {
+        question: "5. Shortening of leg bone under 700N load?",
+        options: ["0.15 mm", "0.5 mm", "1.2 mm", "7.0 mm"],
+        answer: 0,
+        explanation: "Calculated shortening ≈ 0.15 mm."
+    },
+    {
+        question: "6. Phenomenon aiding bone repair?",
+        options: ["Thermoelectricity", "Magnetism", "Piezoelectricity", "Electromagnetism"],
+        answer: 2,
+        explanation: "Bone generates electric charges under stress (piezoelectricity)."
+    },
+    {
+        question: "7. Electrical stimulation effect on healing?",
+        options: ["Slows healing", "No effect", "Speeds healing", "Only pain relief"],
+        answer: 2,
+        explanation: "Electrical fields enhance bone repair."
+    },
+    {
+        question: "8. How piezoelectricity aids healing?",
+        options: ["Stimulates muscle", "Promotes bone cell activity", "Reduces pain", "Increases blood flow"],
+        answer: 1,
+        explanation: "Mechanical stress generates signals stimulating bone growth."
+    },
+    {
+        question: "9. Primary factor determining bone strength?",
+        options: ["Collagen amount", "Bone mineral mass", "Hydration", "Marrow density"],
+        answer: 1,
+        explanation: "Strength largely depends on mineral content."
+    },
+    {
+        question: "10. Advantage of trabecular bone?",
+        options: ["Better bending resistance", "Strength with less material", "More rigid", "Only central"],
+        answer: 1,
+        explanation: "Provides compressive strength using less mass."
+    },
+    {
+        question: "11. Trabecular bone under large forces?",
+        options: ["More brittle", "Absorbs energy", "Fractures easily", "Increases density"],
+        answer: 1,
+        explanation: "Flexible structure absorbs impact energy."
+    },
+    {
+        question: "12. Disease with excess synovial fluid?",
+        options: ["Osteoporosis", "Osteoarthritis", "Rheumatoid arthritis", "Tendinitis"],
+        answer: 2,
+        explanation: "Rheumatoid arthritis causes overproduction of synovial fluid."
+    },
+    {
+        question: "13. Synovial fluid viscosity under stress?",
+        options: ["Increases", "Decreases", "Constant", "Solidifies"],
+        answer: 1,
+        explanation: "Viscosity decreases under shear stress."
+    },
+    {
+        question: "14. What does rheumatoid arthritis cause in the joint?",
+        options: [
+            "A) Decreased synovial fluid production",
+            "B) Overproduction of synovial fluid",
+            "C) Thickening of the articular cartilage",
+            "D) Loss of bone density"
+        ],
+        answer: 1,
+        explanation: "Rheumatoid arthritis causes an overproduction of synovial fluid in the joint."
+    },
+    {
+        question: "15. Why do bones appear well on x-rays compared to surrounding soft tissue?",
+        options: [
+            "A) Bones are larger than soft tissues",
+            "B) Bones contain more water",
+            "C) Bones have a higher density due to calcium",
+            "D) Bones are organic in nature"
+        ],
+        answer: 2,
+        explanation: "Bones have a higher density due to their calcium content, which absorbs x-rays strongly."
+    },
+    {
+        question: "16. What technique can be used to identify bone tumors not visible on an x-ray?",
+        options: [
+            "A) MRI scans",
+            "B) CT scans",
+            "C) Injection of radioactive fluorine (14F)",
+            "D) Ultrasound"
+        ],
+        answer: 2,
+        explanation: "Radioactive fluorine (14F) is injected to identify hidden bone tumors."
+    },
+    {
+        question: "17. What physical technique involves irradiating the body to measure calcium levels in the bones?",
+        options: [
+            "A) X-ray tomography",
+            "B) Bone density scan",
+            "C) In vivo activation",
+            "D) CT scan"
+        ],
+        answer: 2,
+        explanation: "In vivo activation involves irradiating the body with neutrons to measure calcium levels."
+    },
+    {
+        question: "18. How is the amount of calcium in the body determined in the in vivo activation technique?",
+        options: [
+            "A) By measuring bone density",
+            "B) By counting emitted gamma rays",
+            "C) By analyzing x-ray absorption",
+            "D) By measuring blood calcium levels"
+        ],
+        answer: 1,
+        explanation: "The amount of calcium is determined by counting the emitted gamma rays."
+    },
+    {
+        question: "19. What happens to a small amount of calcium during the in vivo activation process?",
+        options: [
+            "A) It is destroyed",
+            "B) It forms new bone tissue",
+            "C) It is converted into a radioactive form",
+            "D) It escapes the body"
+        ],
+        answer: 2,
+        explanation: "A small amount of calcium is converted into a radioactive form by the neutrons."
+    },
+    {
+        question: "20. The area under the peak in a gamma ray intensity graph indicates what?",
+        options: [
+            "A) The density of bone",
+            "B) The amount of calcium in the body",
+            "C) The energy of the gamma rays",
+            "D) The volume of bone"
+        ],
+        answer: 1,
+        explanation: "The area under the peak corresponds to the total amount of calcium in the body."
+    }
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const title = document.createElement("p");
+    title.className = "question-text";
+    title.innerText = item.question;
+    card.appendChild(title);
+
+    const optionsContainer = document.createElement("div");
+
+    item.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + index;
+
+        input.onclick = () => {
+            const allInputs = card.querySelectorAll("input");
+            allInputs.forEach(inp => inp.disabled = true);
+
+            const oldExp = card.querySelector(".explanation-box");
+            if (oldExp) oldExp.remove();
+
+            const allLabels = card.querySelectorAll(".option-label");
+            
+            allLabels.forEach((lbl, lblIndex) => {
+                if (lblIndex === item.answer) {
+                    lbl.classList.add("correct-ans");
+                }
+                if (lblIndex === i && i !== item.answer) {
+                    lbl.classList.add("wrong-ans");
+                }
+            });
+
+            const exp = document.createElement("div");
+            exp.className = "explanation-box";
+            exp.innerText = "Exp: " + item.explanation;
+            card.appendChild(exp);
+        };
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + opt));
+        optionsContainer.appendChild(label);
+    });
+
+    card.appendChild(optionsContainer);
+    quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>

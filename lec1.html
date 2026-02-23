@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forces on and in the Body - MCQ</title>
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Forces on and in the Body - MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "1: What is the primary muscular force that helps drive blood circulation in the body?",
+        options: [
+            "A) Skeletal Muscle",
+            "B) Cardiac Muscle",
+            "C) Smooth Muscle",
+            "D) Voluntary Muscle"
+        ],
+        answer: 1,
+        explanation: "The muscular forces that cause the blood to circulate are driven by the cardiac muscle."
+    },
+    {
+        question: "2: What is the role of calcium atoms in bone health?",
+        options: [
+            "A) They provide energy for muscle contraction",
+            "B) They form crystals that strengthen bones",
+            "C) They create electrical charges in cells",
+            "D) They are responsible for blood circulation"
+        ],
+        answer: 1,
+        explanation: "In the bones there are many crystals of bone mineral that require calcium to trap it and strengthen bones."
+    },
+    {
+        question: "3: What condition is often caused by the effects of gravity on leg veins?",
+        options: [
+            "A) Osteoporosis",
+            "B) Varicose veins",
+            "C) Arthritis",
+            "D) Hypertension"
+        ],
+        answer: 1,
+        explanation: "One of the important medical effects of gravity is the formation of varicose veins in the legs."
+    },
+    {
+        question: "4: What determines the electrical potential difference across a cell membrane?",
+        options: [
+            "A) Muscle contraction",
+            "B) Differences in ion concentration",
+            "C) Blood pressure",
+            "D) Friction in joints"
+        ],
+        answer: 1,
+        explanation: "Cells in the body have an electrical potential difference across the cell membrane caused by ion concentration and electrical charges."
+    },
+    {
+        question: "5: What effect does arthritis have on joints?",
+        options: [
+            "A) Decreases lubrication",
+            "B) Reduces friction",
+            "C) Increases friction",
+            "D) Strengthens bones"
+        ],
+        answer: 2,
+        explanation: "Some diseases of the body, such as arthritis, increase the friction in bone joints."
+    },
+    {
+        question: "6: What is the primary function of synovial fluid in the joints?",
+        options: [
+            "A) It provides nutrients to the bones",
+            "B) It acts as a lubricant to reduce friction",
+            "C) It helps in blood circulation",
+            "D) It supports bone growth"
+        ],
+        answer: 1,
+        explanation: "Synovial fluid in the joint is involved in lubrication to minimize friction."
+    },
+    {
+        question: "7: What type of substance lubricates the internal organs to minimize friction during movement?",
+        options: [
+            "A) Saliva",
+            "B) Synovial fluid",
+            "C) Mucus",
+            "D) Blood"
+        ],
+        answer: 2,
+        explanation: "Most of the internal organs are lubricated by a slippery mucus covering to minimize friction."
+    },
+    {
+        question: "8: How does the angle of the forearm affect the muscle force required from the biceps?",
+        options: [
+            "A) It has no effect on the force required",
+            "B) It increases the force required",
+            "C) It decreases the force required",
+            "D) It affects the length of the biceps muscle, which influences force capacity."
+        ],
+        answer: 3,
+        explanation: "The angle of the forearm affects the length of the biceps muscle, which influences its ability to provide the needed force."
+    },
+    {
+        question: "9: What is the optimal length for muscle contraction to produce maximum force?",
+        options: [
+            "A) Shorter than resting length",
+            "B) At resting length",
+            "C) Longer than resting length",
+            "D) At double its natural length"
+        ],
+        answer: 1,
+        explanation: "At its resting length, a muscle is close to its optimum length for producing maximum force."
+    },
+    {
+        question: "10: What is the force at the fifth lumbar vertebra (L5) when the body is tipped forward at 60 degrees with a weight of 225 N in the hands?",
+        options: [
+            "A) 225 N",
+            "B) 800 N",
+            "C) 3800 N",
+            "D) 4500 N"
+        ],
+        answer: 2,
+        explanation: "The calculated force at L5 can approach 3800 N under these lifting conditions."
+    },
+    {
+        question: "11: Vertebral bone collapse is more likely to occur in which population?",
+        options: [
+            "A) Young athletes",
+            "B) Elderly women",
+            "C) Middle-aged men",
+            "D) Infants"
+        ],
+        answer: 1,
+        explanation: "This often happens in elderly women who suffer from weakened bones."
+    },
+    {
+        question: "12: Which of the following is NOT an effect of acceleration on the body?",
+        options: [
+            "A) Change in body weight",
+            "B) Compression of bones",
+            "C) Distortion of elastic tissues",
+            "D) Separation of suspended solids in a liquid"
+        ],
+        answer: 1,
+        explanation: "Compression of bones is not directly listed as a primary effect. Primary effects include apparent weight change, internal pressure changes, tissue distortion, and separation of suspended solids."
+    },
+    {
+        question: "13: What phenomenon occurs when an organ is vibrated at its resonant frequency?",
+        options: [
+            "A) Increased strength",
+            "B) Pain or discomfort",
+            "C) Enhanced function",
+            "D) Accelerated healing"
+        ],
+        answer: 1,
+        explanation: "Pain or discomfort occurs if a particular organ is vibrated vigorously at its resonant frequency."
+    },
+    {
+        question: "14: The sedimentation velocity of small spherical objects in a liquid is influenced by which of the following factors?",
+        options: [
+            "A) Square of cell radius",
+            "B) Difference between densities of the cell and plasma",
+            "C) Inverse of fluid viscosity",
+            "D) All of the above"
+        ],
+        answer: 3,
+        explanation: "Sedimentation velocity is proportional to the square of the cell radius, difference in densities, and the inverse of fluid viscosity."
+    },
+    {
+        question: "15: In rheumatic heart disease, what happens to red blood cells that affects their sedimentation velocity?",
+        options: [
+            "A) They become smaller",
+            "B) They clump together, increasing their effective radius",
+            "C) They remain unaffected",
+            "D) They lose their color"
+        ],
+        answer: 1,
+        explanation: "In rheumatic heart disease, red blood cells clump together, which increases their effective radius and sedimentation velocity."
+    },
+    {
+        question: "16: How does sickle cell anemia affect the sedimentation rate of red blood cells?",
+        options: [
+            "A) It increases the rate of sedimentation",
+            "B) It decreases the rate of sedimentation",
+            "C) It has no effect on sedimentation",
+            "D) It causes the cells to become larger"
+        ],
+        answer: 1,
+        explanation: "In sickle cell anemia, the red blood cells change shape and break, decreasing the radius and making the rate of sedimentation slower than normal."
+    },
+    {
+        question: "17: The determination of hematocrit measures what percentage of blood?",
+        options: [
+            "A) Plasma",
+            "B) White blood cells",
+            "C) Red blood cells",
+            "D) Platelets"
+        ],
+        answer: 2,
+        explanation: "Hematocrit determines the percent of red blood cells in the blood."
+    },
+    {
+        question: "18: In the centrifuge equation geff = 4π²f²r, what does f represent?",
+        options: [
+            "A) The force of gravity",
+            "B) The rotation rate in revolutions per second",
+            "C) The position on the radius",
+            "D) The density of the fluid"
+        ],
+        answer: 1,
+        explanation: "The variable f represents the rotation rate in revolutions per second."
+    },
+    {
+        question: "19: What is the standard method for determining hematocrit using centrifugation?",
+        options: [
+            "A) 10 minutes at 1500 rpm",
+            "B) 30 minutes at 3000 rpm with a radius of 22 cm",
+            "C) 60 minutes at 4000 rpm",
+            "D) 15 minutes at 2500 rpm"
+        ],
+        answer: 1,
+        explanation: "One standard method utilizes centrifugation for 30 min at 3000 rpm with r = 22 cm."
+    },
+    {
+        question: "20: A hematocrit value lower than 40% indicates which condition?",
+        options: [
+            "A) Polycythemia vera",
+            "B) Anemia",
+            "C) Dehydration",
+            "D) Infection"
+        ],
+        answer: 1,
+        explanation: "A hematocrit value lower than 40 indicates anemia."
+    },
+    {
+        question: "21. What determines the resonant frequency of a major organ?",
+        options: [
+            "A) Age of the individual",
+            "B) Mass and elastic forces acting on the organ",
+            "C) Temperature of the body",
+            "D) Blood flow to the organ"
+        ],
+        answer: 1,
+        explanation: "Each major organ has its own resonant frequency depending on its mass and the elastic forces that act on it."
+    },
+    {
+        question: "22. What can occur if an organ is vibrated at its resonant frequency?",
+        options: [
+            "A) Enhanced function of the organ",
+            "B) Pain or discomfort",
+            "C) Decreased metabolic rate",
+            "D) Increased oxygen supply"
+        ],
+        answer: 1,
+        explanation: "Pain or discomfort occurs if a particular organ is vibrated vigorously at its resonant frequency."
+    },
+    {
+        question: "23. What is the primary effect of red blood cell clumping in rheumatic heart disease?",
+        options: [
+            "A) Decrease in blood viscosity",
+            "B) Increase in effective radius of red blood cells",
+            "C) Formation of new blood cells",
+            "D) Decrease in sedimentation velocity"
+        ],
+        answer: 1,
+        explanation: "Red blood cells clump together, increasing their effective radius."
+    },
+    {
+        question: "24. Which of the following is a clinical indicator that may be increased in patients with rheumatic heart disease?",
+        options: [
+            "A) Hemoglobin levels",
+            "B) Blood pressure",
+            "C) Erythrocyte sedimentation rate (ESR)",
+            "D) Platelet count"
+        ],
+        answer: 2,
+        explanation: "Because red blood cells clump and increase the effective radius, the sedimentation velocity (ESR) increases."
+    },
+    {
+        question: "25. What is the primary purpose of centrifuging a blood sample?",
+        options: [
+            "A) To increase blood volume",
+            "B) To separate components of blood",
+            "C) To measure blood pressure",
+            "D) To enhance oxygen delivery"
+        ],
+        answer: 1,
+        explanation: "Centrifugation artificially increases acceleration to speed up sedimentation and separate components like red blood cells."
+    },
+    {
+        question: "26. How does the sedimentation velocity equation help in diagnosing rheumatic heart disease?",
+        options: [
+            "A) By measuring heart rate",
+            "B) By indicating inflammation through increased sedimentation rates",
+            "C) By assessing oxygen levels in blood",
+            "D) By calculating cardiac output"
+        ],
+        answer: 1,
+        explanation: "In rheumatic heart disease, clumping increases the effective radius, leading to an increased sedimentation rate."
+    },
+    {
+        question: "27. Which of the following factors can lead to an increased sedimentation velocity, indicating potential rheumatic heart disease?",
+        options: [
+            "A) Increased red blood cell clumping",
+            "B) Decreased plasma proteins",
+            "C) Normal red blood cell shape",
+            "D) Low body temperature"
+        ],
+        answer: 0,
+        explanation: "Increased red blood cell clumping increases the effective radius, which increases the sedimentation velocity."
+    },
+    {
+        question: "28. How does centrifugation affect red blood cells?",
+        options: [
+            "A) It causes them to dissolve",
+            "B) It leads to their packing at the bottom of the tube",
+            "C) It makes them larger in size",
+            "D) It increases their lifespan"
+        ],
+        answer: 1,
+        explanation: "Centrifugation leads to the dense packing of red blood cells to determine the hematocrit."
+    },
+    {
+        question: "29. In a centrifuge, what happens to red blood cells when subjected to effective acceleration?",
+        options: [
+            "A) They remain suspended in the plasma",
+            "B) They are pushed to the outer edge of the centrifuge tube",
+            "C) They float on top of the plasma",
+            "D) They burst due to pressure"
+        ],
+        answer: 1,
+        explanation: "Acceleration increases sedimentation, pushing denser cells to the outer edge or bottom of the tube."
+    },
+    {
+        question: "30. What does hematocrit measure?",
+        options: [
+            "A) The total volume of blood",
+            "B) The percentage of red blood cells in blood",
+            "C) The concentration of white blood cells",
+            "D) The plasma protein level"
+        ],
+        answer: 1,
+        explanation: "The hematocrit measures the percent of red blood cells in the blood."
+    },
+    {
+        question: "33. A normal hematocrit is between which values?",
+        options: [
+            "A) 20 – 30%",
+            "B) 30 – 40%",
+            "C) 40 – 60%",
+            "D) 60 – 80%"
+        ],
+        answer: 2,
+        explanation: "A normal hematocrit is considered to be between 40 – 60%."
+    },
+    {
+        question: "34. What condition is indicated by a hematocrit value lower than 40?",
+        options: [
+            "A) Polycythemia vera",
+            "B) Anemia",
+            "C) Dehydration",
+            "D) Leukemia"
+        ],
+        answer: 1,
+        explanation: "A hematocrit value lower than 40 indicates anemia."
+    },
+    {
+        question: "35. What effect does increasing the speed or duration of centrifugation have on the packing of red blood cells?",
+        options: [
+            "A) It decreases the packing density",
+            "B) It has no effect on packing density",
+            "C) It leads to more dense packing or a smaller hematocrit",
+            "D) It causes the red blood cells to lyse"
+        ],
+        answer: 2,
+        explanation: "The increase of speed or duration leads to more dense packing of the red blood cells or a smaller hematocrit."
+    },
+    {
+        question: "36. What might a high hematocrit value indicate?",
+        options: [
+            "A) Anemia",
+            "B) Polycythemia vera",
+            "C) Blood loss",
+            "D) Normal hydration"
+        ],
+        answer: 1,
+        explanation: "A high hematocrit value may indicate polycythemia vera."
+    },
+    {
+        question: "37. How can infrasound from ceiling fans potentially cause headaches?",
+        options: [
+            "A) By producing high-frequency sounds",
+            "B) By creating vibrations that resonate with the brain's natural frequencies",
+            "C) By increasing air temperature",
+            "D) By blocking higher frequency sounds"
+        ],
+        answer: 1,
+        explanation: "Infrasound can create vibrations that resonate with natural frequencies in the body, causing discomfort or headaches."
+    },
+    {
+        question: "38. Which of the following statements is true regarding the impact of infrasound on human health?",
+        options: [
+            "A) Infrasound has no effect on human health",
+            "B) Infrasound can cause discomfort and health issues, including headaches",
+            "C) Infrasound is only harmful at frequencies above 20 Hz",
+            "D) Infrasound can improve cognitive performance"
+        ],
+        answer: 1,
+        explanation: "Excessive vibration/infrasound results in fatigue, discomfort, and can cause issues like headaches."
+    },
+    {
+        question: "39. What is one hypothesis for why infrasound might cause headaches?",
+        options: [
+            "A) It interferes with sleep patterns",
+            "B) It alters blood pressure",
+            "C) It stimulates the vestibular system",
+            "D) It enhances cognitive function"
+        ],
+        answer: 2,
+        explanation: "Low frequency vibrations can stimulate the vestibular system or resonate with body organs, potentially leading to headaches."
+    }
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const title = document.createElement("p");
+    title.className = "question-text";
+    title.innerText = item.question;
+    card.appendChild(title);
+
+    const optionsContainer = document.createElement("div");
+
+    item.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + index;
+
+        input.onclick = () => {
+            const allInputs = card.querySelectorAll("input");
+            allInputs.forEach(inp => inp.disabled = true);
+
+            const oldExp = card.querySelector(".explanation-box");
+            if (oldExp) oldExp.remove();
+
+            const allLabels = card.querySelectorAll(".option-label");
+            
+            allLabels.forEach((lbl, lblIndex) => {
+                if (lblIndex === item.answer) {
+                    lbl.classList.add("correct-ans");
+                }
+                if (lblIndex === i && i !== item.answer) {
+                    lbl.classList.add("wrong-ans");
+                }
+            });
+
+            const exp = document.createElement("div");
+            exp.className = "explanation-box";
+            exp.innerText = "Exp: " + item.explanation;
+            card.appendChild(exp);
+        };
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + opt));
+        optionsContainer.appendChild(label);
+    });
+
+    card.appendChild(optionsContainer);
+    quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>

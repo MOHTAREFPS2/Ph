@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat and Cold in Medicine - MCQ</title>
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Heat and Cold in Medicine - MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+{
+question:"1. What principle does a thermocouple operate on?",
+options:["A) Resistance change","B) Voltage production from temperature difference","C) Expansion of liquids","D) Absorption of light"],
+answer:1,
+explanation:"If the two junctions are at different temperatures, a voltage is produced that depends on the temperature difference."
+},
+{
+question:"2. What is the primary use of thermistors in medicine?",
+options:["A) To measure pressure changes","B) To monitor temperature changes rapidly","C) To measure electrical resistance","D) To calculate blood pH levels"],
+answer:1,
+explanation:"Thermistors are used quite often in medicine because of their sensitivity and rapid response to temperature change."
+},
+{
+question:"3. In a thermogram, what does the presence of lighter areas indicate?",
+options:["A) Cooler temperatures","B) Warmer temperatures","C) No temperature change","D) Electrical activity"],
+answer:1,
+explanation:"The lighter areas on a thermogram are warmer than the darker ones."
+},
+{
+question:"4. How has thermography helped diabetic patients?",
+options:["A) By curing diabetes","B) By visualizing internal organs","C) By identifying hot spots before ulcers form","D) By measuring blood sugar levels"],
+answer:2,
+explanation:"With thermography, the presence of a hot spot on the foot can be determined before an ulcer forms."
+},
+{
+question:"5. How does the presence of cancerous tissue affect the temperature in the breast?",
+options:["A) It causes the tissue to cool.","B) It increases blood flow, resulting in higher temperature.","C) It has no effect on temperature.","D) It makes the surrounding area colder."],
+answer:1,
+explanation:"Most breast cancers are characterized by an elevated skin temperature in the region of the cancer."
+},
+{
+question:"6. In a thermogram, which color generally indicates a higher temperature?",
+options:["A) Blue","B) Green","C) Yellow","D) Red"],
+answer:3,
+explanation:"In color thermograms, red and lighter colors indicate higher temperatures."
+},
+{
+question:"7. What is the primary therapeutic effect of heat therapy?",
+options:["A) Decrease in metabolism","B) Increase in metabolism and vasodilation","C) Compaction of capillaries","D) Increase in skin temperature only"],
+answer:1,
+explanation:"Heat increases metabolism and causes vasodilation."
+},
+{
+question:"8. How does magnetic induction transfer energy into the body during short-wave diathermy?",
+options:["A) By direct contact","B) Through an alternating magnetic field","C) By conductive heating","D) Through infrared radiation"],
+answer:1,
+explanation:"The alternating current in the coil creates a magnetic field producing joule heating."
+},
+{
+question:"9. What is the basic principle of resistive heating in short-wave diathermy?",
+options:["A) Direct skin heating","B) Flow of charged particles due to alternating voltage","C) Infrared rays","D) Ultrasound waves"],
+answer:1,
+explanation:"Charged particles move between plates due to alternating voltage causing resistive heating."
+},
+{
+question:"10. What is the main mechanism of cryotherapy?",
+options:["A) Vasodilation","B) Vasoconstriction","C) Electrical stimulation","D) Ultrasound"],
+answer:1,
+explanation:"Cold causes vascular constriction reducing blood flow."
+},
+{
+question:"11. Mechanism contributing to cryosurgery effectiveness?",
+options:["A) Apoptosis only","B) Vascular constriction","C) Increased metabolism","D) Improved lymph flow"],
+answer:1,
+explanation:"There is little bleeding due to vascular constriction."
+},
+{
+question:"12. NOT an advantage of cryosurgery?",
+options:["A) Little bleeding","B) High pain sensation","C) Controlled destruction","D) Low pain sensation"],
+answer:1,
+explanation:"Cryosurgery produces little pain because cold desensitizes nerves."
+},
+{
+question:"13. Surgical treatment for Parkinson tremors?",
+options:["A) Chemotherapy","B) Cryosurgery","C) Physical therapy","D) Radiation"],
+answer:1,
+explanation:"Cryosurgery has been used to treat Parkinson tremors."
+},
+{
+question:"14. Brain part destroyed to stop tremors?",
+options:["A) Hippocampus","B) Cerebellum","C) Thalamus","D) Brainstem"],
+answer:2,
+explanation:"Part of the thalamus is destroyed to reduce tremors."
+},
+{
+question:"15. What is Parkinson's disease?",
+options:["A) Viral infection","B) Genetic disorder","C) Neurological condition","D) Respiratory disease"],
+answer:2,
+explanation:"Parkinson’s disease is a neurological condition."
+},
+{
+question:"16. Lost chemical messenger in Parkinson?",
+options:["A) Serotonin","B) Adrenaline","C) Dopamine","D) Norepinephrine"],
+answer:2,
+explanation:"There is loss of dopamine-producing nerve cells."
+},
+{
+question:"17. What happens to nerve cells in Parkinson?",
+options:["A) Multiply","B) Inflamed","C) Lose dopamine production","D) Regenerate"],
+answer:2,
+explanation:"Nerve cells that produce dopamine are lost."
+},
+{
+question:"18. Effect of detached retina?",
+options:["A) Clearer vision","B) Blurred spot","C) More tears","D) Pupil dilation"],
+answer:1,
+explanation:"Light does not focus correctly causing blurred vision."
+},
+{
+question:"19. Effect of cold on nerves in cryosurgery?",
+options:["A) More sensitive","B) Die immediately","C) Desensitized","D) Regenerate"],
+answer:2,
+explanation:"Cold desensitizes nerves reducing pain."
+},
+{
+question:"20. Treatment for detached retina?",
+options:["A) Heat","B) Eye drops","C) Cold tip application","D) Exercises"],
+answer:2,
+explanation:"A cold tip can weld the retina back to the wall."
+},
+{
+question:"21. Main cause of cataracts?",
+options:["A) Infection","B) Age-related chemical changes","C) Mutation","D) Bright light"],
+answer:1,
+explanation:"Aging causes chemical changes that cloud the lens."
+},
+{
+question:"22. What is cataract?",
+options:["A) High pressure","B) Clouding of lens","C) Retina inflammation","D) Eye surface growth"],
+answer:1,
+explanation:"Cataract is clouding of the natural lens."
+},
+{
+question:"23. Effect of cold probe in cataract treatment?",
+options:["A) Cures cataract","B) Makes lens easy to remove","C) Improves vision instantly","D) Stops growth"],
+answer:1,
+explanation:"Cold probe makes the lens easy to remove."
+}
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item,index)=>{
+const card=document.createElement("div");
+card.className="question-card";
+
+const title=document.createElement("p");
+title.className="question-text";
+title.innerText=item.question;
+card.appendChild(title);
+
+item.options.forEach((opt,i)=>{
+const label=document.createElement("label");
+label.className="option-label";
+
+const input=document.createElement("input");
+input.type="radio";
+input.name="q"+index;
+
+input.onclick=()=>{
+const allInputs=card.querySelectorAll("input");
+allInputs.forEach(inp=>inp.disabled=true);
+
+const oldExp=card.querySelector(".explanation-box");
+if(oldExp) oldExp.remove();
+
+const allLabels=card.querySelectorAll(".option-label");
+
+allLabels.forEach((lbl,lblIndex)=>{
+if(lblIndex===item.answer) lbl.classList.add("correct-ans");
+if(lblIndex===i && i!==item.answer) lbl.classList.add("wrong-ans");
+});
+
+const exp=document.createElement("div");
+exp.className="explanation-box";
+exp.innerText="Exp: "+item.explanation;
+card.appendChild(exp);
+};
+
+label.appendChild(input);
+label.appendChild(document.createTextNode(" "+opt));
+card.appendChild(label);
+});
+
+quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>

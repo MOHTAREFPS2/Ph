@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Within the Body - MCQ</title>
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.question-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #30363d;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Electricity Within the Body - MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "1. What happens immediately after a neuron is stimulated?",
+        options: [
+            "A) K+ ions enter the neuron",
+            "B) The resting potential increases",
+            "C) The inside of the neuron becomes positive",
+            "D) The membrane becomes impermeable"
+        ],
+        answer: 2,
+        explanation: "When stimulated, depolarization occurs causing the inside of the neuron to momentarily become positive."
+    },
+    {
+        question: "2. What type of stimuli can cause depolarization in a neuron?",
+        options: [
+            "A) Only chemical stimuli",
+            "B) Only physical stimuli",
+            "C) Various physical and chemical stimuli",
+            "D) Only electrical stimuli"
+        ],
+        answer: 2,
+        explanation: "Stimulation may be caused by various physical and chemical stimuli such as heat, light, sound, and others."
+    },
+    {
+        question: "3. What does EMG stand for?",
+        options: [
+            "A) Electrical Muscle Graph",
+            "B) Electromyography",
+            "C) Electromuscular Generator",
+            "D) Electrophysiological Measurement"
+        ],
+        answer: 1,
+        explanation: "The record of potentials from the muscle during movement is called the electromyogram or EMG."
+    },
+    {
+        question: "4. What is the primary function of the sinoatrial (SA) node?",
+        options: [
+            "A) To repolarize the ventricles",
+            "B) To initiate electrical signals for heart rhythm",
+            "C) To pump blood into the lungs",
+            "D) To connect the atria and ventricles"
+        ],
+        answer: 1,
+        explanation: "The SA node acts as the pacemaker, initiating the electrical signal that controls the rhythmical action of the heart."
+    },
+    {
+        question: "5. What does the P wave on an electrocardiogram (ECG) represent?",
+        options: [
+            "A) Atrial depolarization",
+            "B) Ventricular depolarization",
+            "C) Atrial repolarization",
+            "D) Ventricular repolarization"
+        ],
+        answer: 0,
+        explanation: "The atrial depolarization produces the P wave in a normal ECG cycle."
+    },
+    {
+        question: "6. What does the T wave on an ECG represent?",
+        options: [
+            "A) Atrial depolarization",
+            "B) Atrial repolarization",
+            "C) Ventricular depolarization",
+            "D) Ventricular repolarization"
+        ],
+        answer: 3,
+        explanation: "Ventricular repolarization produces the T wave."
+    },
+    {
+        question: "7. What is the purpose of the augmented lead configurations (aVR, aVL, aVF)?",
+        options: [
+            "A) To measure blood pressure",
+            "B) To provide additional views of the heart's electrical activity",
+            "C) To stimulate heart contractions",
+            "D) To assess respiratory function"
+        ],
+        answer: 1,
+        explanation: "These configurations provide relative amplitude and direction of the electric dipole vector in the frontal plane."
+    },
+    {
+        question: "8. What factor affects the sign of the waveform seen in an ECG?",
+        options: [
+            "A) The heart's size",
+            "B) The direction of the electric dipole vector and electrode position",
+            "C) The patient's age",
+            "D) The speed of blood flow"
+        ],
+        answer: 1,
+        explanation: "The sign of the waveform depends upon the direction of the electric dipole vector and the polarity and position of the electrodes."
+    },
+    {
+        question: "9. What frequency range is primarily associated with alpha waves in an EEG?",
+        options: [
+            "A) 0.5 to 3.5 Hz",
+            "B) 4 to 7 Hz",
+            "C) 8 to 13 Hz",
+            "D) Greater than 13 Hz"
+        ],
+        answer: 2,
+        explanation: "Alpha waves fall within the 8 to 13 Hz frequency band."
+    },
+    {
+        question: "10. Which EEG frequency band is associated with deep sleep?",
+        options: [
+            "A) Alpha",
+            "B) Beta",
+            "C) Delta",
+            "D) Theta"
+        ],
+        answer: 2,
+        explanation: "Delta waves (1 to 4 Hz) are associated with stage 3 (deep) sleep."
+    },
+    {
+        question: "11. What characterizes a grand mal seizure in an EEG recording?",
+        options: [
+            "A) Slow waves",
+            "B) High frequency spikes",
+            "C) Fast high voltage spikes",
+            "D) No electrical activity"
+        ],
+        answer: 2,
+        explanation: "A grand mal seizure shows fast high voltage spikes in all leads from the skull."
+    },
+    {
+        question: "12. What effect does a brain tumor have on the EEG?",
+        options: [
+            "A) Increased electrical activity",
+            "B) Reduced electrical activity in the region of the tumor",
+            "C) No effect",
+            "D) Irregular spikes in all leads"
+        ],
+        answer: 1,
+        explanation: "The EEG aids in confirming brain tumors since electrical activity is reduced in the region of a tumor."
+    },
+    {
+        question: "13. What is one application of EEG during surgery?",
+        options: [
+            "A) To measure blood pressure",
+            "B) To monitor anesthesia levels",
+            "C) To assess heart rate",
+            "D) To observe muscle contractions"
+        ],
+        answer: 1,
+        explanation: "It is useful in surgery for indicating the anesthesia level of the patient."
+    },
+    {
+        question: "14. What does a magnetocardiogram (MCG) measure?",
+        options: [
+            "A) Electrical activity of the heart",
+            "B) Magnetic fields around the heart",
+            "C) Blood flow in the heart",
+            "D) Pressure in the heart chambers"
+        ],
+        answer: 1,
+        explanation: "MCG measures the very weak magnetic fields around the heart."
+    },
+    {
+        question: "15. What produces the magnetic field measured by an MCG?",
+        options: [
+            "A) Blood flow",
+            "B) Electrical charge movement in the heart",
+            "C) Muscle contractions",
+            "D) Heart valve activity"
+        ],
+        answer: 1,
+        explanation: "Since a flow of electrical charge produces a magnetic field, the current in the heart during depolarization and repolarization produces it."
+    },
+    {
+        question: "16. What is the strength of the magnetic field around the heart expressed in tesla (T)?",
+        options: [
+            "A) 1 x 10^-5 T",
+            "B) 5 x 10^-11 T",
+            "C) 1 x 10^-10 T",
+            "D) 5 x 10^-8 T"
+        ],
+        answer: 1,
+        explanation: "The magnetic field around the heart is about 5 x 10^-11 tesla (T)."
+    },
+    {
+        question: "17. Why is it necessary to use magnetically shielded rooms for MCG measurements?",
+        options: [
+            "A) To enhance the electrical signals",
+            "B) To avoid interference from external magnetic fields",
+            "C) To improve patient comfort",
+            "D) To reduce noise from body movements"
+        ],
+        answer: 1,
+        explanation: "To measure fields of this small size, it is necessary to use magnetically shielded rooms and very sensitive detectors."
+    },
+    {
+        question: "18. What type of information does MCG provide about the heart?",
+        options: [
+            "A) Information about blood pressure",
+            "B) Information about heart rhythm and electrical activity without using electrodes",
+            "C) Information about heart rate variability",
+            "D) Information about heart valve function"
+        ],
+        answer: 1,
+        explanation: "The MCG gives information about the heart without the use of electrodes touching the body."
+    },
+    {
+        question: "19. Analyze the ECG graph to calculate the heart rate.",
+        image: "ele.jpg",
+        options: [
+            "A) Regular 100 beats/min",
+            "B) Irregular 65 beats/min",
+            "C) Regular 65 beats/min",
+            "D) Regular 150 beats/min"
+        ],
+        answer: 2,
+        explanation: "By analyzing the R-R interval on the standard ECG grid, it indicates a regular rhythm at approximately 65 beats per minute."
+    }
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const title = document.createElement("p");
+    title.className = "question-text";
+    title.innerText = item.question;
+    card.appendChild(title);
+
+    if (item.image) {
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.className = "question-image";
+        img.alt = "Question Image";
+        card.appendChild(img);
+    }
+
+    const optionsContainer = document.createElement("div");
+
+    item.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + index;
+
+        input.onclick = () => {
+            const allInputs = card.querySelectorAll("input");
+            allInputs.forEach(inp => inp.disabled = true);
+
+            const oldExp = card.querySelector(".explanation-box");
+            if (oldExp) oldExp.remove();
+
+            const allLabels = card.querySelectorAll(".option-label");
+            
+            allLabels.forEach((lbl, lblIndex) => {
+                if (lblIndex === item.answer) {
+                    lbl.classList.add("correct-ans");
+                }
+                if (lblIndex === i && i !== item.answer) {
+                    lbl.classList.add("wrong-ans");
+                }
+            });
+
+            const exp = document.createElement("div");
+            exp.className = "explanation-box";
+            exp.innerText = "Exp: " + item.explanation;
+            card.appendChild(exp);
+        };
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + opt));
+        optionsContainer.appendChild(label);
+    });
+
+    card.appendChild(optionsContainer);
+    quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>

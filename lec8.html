@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiovascular Instrumentation - MCQ</title>
+<style>
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    text-align: center;
+    color: #58a6ff;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+.question-card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+.question-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e6edf3;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.option-label {
+    display: block;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.option-label:hover {
+    background-color: #30363d;
+}
+.option-label input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+.correct-ans {
+    background-color: #1a4f28 !important;
+    border-color: #2ea043 !important;
+    color: #ffffff;
+}
+.wrong-ans {
+    background-color: #6e111a !important;
+    border-color: #da3633 !important;
+    color: #ffffff;
+}
+.explanation-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #2d2411;
+    border-left: 4px solid #d29922;
+    border-radius: 4px;
+    color: #e3b341;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cardiovascular Instrumentation - MCQ</h1>
+    <div id="quiz"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "1. What causes action potentials in the heart muscle fibers?",
+        options: [
+            "A) Ion movements into muscle fibers",
+            "B) Electron flow through metal electrodes",
+            "C) External electrical interference",
+            "D) Mechanical stimulation"
+        ],
+        answer: 0,
+        explanation: "Movements of ions into muscle fibers of the heart cause action potentials, which produce the contraction."
+    },
+    {
+        question: "2. What is the role of the amplifier in ECG monitoring?",
+        options: [
+            "A) To convert ion flow to electron flow",
+            "B) To eliminate interference from external voltages",
+            "C) To display the ECG signal",
+            "D) To defibrillate the heart"
+        ],
+        answer: 1,
+        explanation: "The amplifier must be able to eliminate interference from voltages induced in the body from external sources like power lines."
+    },
+    {
+        question: "3. What is the purpose of defibrillation in heart attack patients?",
+        options: [
+            "A) To monitor heart rate",
+            "B) To provide a permanent ECG record",
+            "C) To restore normal heart rhythm after ventricular fibrillation",
+            "D) To amplify electrical signals"
+        ],
+        answer: 2,
+        explanation: "A brief shock from a defibrillator usually restores normal coordinated pumping in the heart after ventricular fibrillation."
+    },
+    {
+        question: "4. How long does the defibrillation current typically flow through the heart?",
+        options: [
+            "A) 1 millisecond",
+            "B) 5 milliseconds",
+            "C) 20 milliseconds",
+            "D) 30 milliseconds"
+        ],
+        answer: 1,
+        explanation: "When the switch is thrown, a current of about 20 A flows through the heart for about 5 milliseconds."
+    },
+    {
+        question: "5. What occurs during ventricular fibrillation?",
+        options: [
+            "A) The heart pumps blood efficiently",
+            "B) The heart muscles contract in a coordinated manner",
+            "C) The heart muscle undergoes uncoordinated twitching",
+            "D) The heart rate speeds up significantly"
+        ],
+        answer: 2,
+        explanation: "Normal heart pumping changes to the uncoordinated twitching of ventricular fibrillation, which halts the pumping action."
+    },
+    {
+        question: "6. What happens if the atrioventricular node is damaged?",
+        options: [
+            "A) The heart stops pumping immediately",
+            "B) The ventricles receive no signals from the atria",
+            "C) The heart rate increases dramatically",
+            "D) The patient becomes unconscious"
+        ],
+        answer: 1,
+        explanation: "If the AV node is damaged, impulses from the atria are not conducted, meaning the ventricles receive no signals."
+    },
+    {
+        question: "7. What is the maximum current level that will not induce ventricular fibrillation for a shock duration of 4 seconds?",
+        options: [
+            "A) 116 mA",
+            "B) 58 mA",
+            "C) 30 mA",
+            "D) 10 mA"
+        ],
+        answer: 1,
+        explanation: "Using the formula 116 / sqrt(t), for t = 4s, the safe current is 116 / 2 = 58 mA."
+    },
+    {
+        question: "8. What type of shock occurs when electrical contact is made on the surface of the body?",
+        options: [
+            "A) Microshock",
+            "B) Macroshock",
+            "C) Ground shock",
+            "D) Direct shock"
+        ],
+        answer: 1,
+        explanation: "Macroshock occurs when electrical contact is made on the surface of the body."
+    },
+    {
+        question: "9. What is the estimated current level that can cause ventricular fibrillation in microshock conditions?",
+        options: [
+            "A) 1 mA",
+            "B) 30 µA",
+            "C) 100 µA",
+            "D) 1 A"
+        ],
+        answer: 1,
+        explanation: "It has been estimated that about 30 µA causes ventricular fibrillation under microshock conditions."
+    },
+    {
+        question: "10. What is a common hazard associated with leakage current in medical equipment?",
+        options: [
+            "A) Skin burns",
+            "B) Ventricular fibrillation",
+            "C) Increased muscle contraction",
+            "D) Respiratory paralysis"
+        ],
+        answer: 1,
+        explanation: "Leakage current can bypass the skin's resistance and pass directly through the heart, causing microshock and ventricular fibrillation."
+    },
+    {
+        question: "11. What happens to the body's sensitivity to electrical shock at frequencies above 100 Hz?",
+        options: [
+            "A) It decreases",
+            "B) It remains the same",
+            "C) It increases",
+            "D) It fluctuates"
+        ],
+        answer: 0,
+        explanation: "The perception level rises as the frequency increases above 100 Hz, meaning the body becomes less sensitive to the current."
+    },
+    {
+        question: "12. What kind of current can lead to serious burns and respiratory paralysis?",
+        options: [
+            "A) 1 mA",
+            "B) 10 mA",
+            "C) 6 A and above",
+            "D) 30 µA"
+        ],
+        answer: 2,
+        explanation: "Continuous currents of 6 A and above can cause temporary respiratory paralysis and serious burns."
+    },
+    {
+        question: "13. What is another name for galvanic skin response?",
+        options: [
+            "A) Electrodermal response (EDR)",
+            "B) Psychomotor reflex",
+            "C) Neurological response",
+            "D) Dermal conductivity"
+        ],
+        answer: 0,
+        explanation: "Galvanic skin response (GSR) is also known as electro dermal response (EDR) or psychogalvanic reflex."
+    },
+    {
+        question: "14. What physiological change is primarily measured by GSR?",
+        options: [
+            "A) Heart rate",
+            "B) Blood pressure",
+            "C) Skin resistance",
+            "D) Muscle tension"
+        ],
+        answer: 2,
+        explanation: "GSR primarily measures the electrical resistance of the skin."
+    },
+    {
+        question: "15. What does a decrease in skin resistance during a GSR test indicate?",
+        options: [
+            "A) Reduced sweat gland activity",
+            "B) Increased stress or arousal",
+            "C) Decreased emotional response",
+            "D) Stable physiological state"
+        ],
+        answer: 1,
+        explanation: "A decrease in skin resistance indicates increased sweat gland activity, which happens during psychological changes like stress or arousal."
+    },
+    {
+        question: "16. What does an increase in skin resistance indicate in the context of GSR?",
+        options: [
+            "A) Increased sweat gland activity",
+            "B) Decreased emotional arousal",
+            "C) Higher anxiety levels",
+            "D) Increased skin temperature"
+        ],
+        answer: 1,
+        explanation: "An increase in skin resistance indicates reduced sweat gland activity and decreased emotional arousal."
+    },
+    {
+        question: "17. If the diameter of the blood vessel is 5x10^-3 m, the magnetic field strength is 3x10^-2 T, and the volume rate is 1.9 cm3/s, what is the induced voltage measured?",
+        options: [
+            "A) 15 x 10^-6 V",
+            "B) 1.5 x 10^-5 V",
+            "C) 1.5 x 10^-6 V",
+            "D) 3 x 10^-5 V"
+        ],
+        answer: 0,
+        explanation: "Using Faraday's Law and the given parameters, the induced voltage in the blood flow meter is calculated as 15 x 10^-6 V."
+    }
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const title = document.createElement("p");
+    title.className = "question-text";
+    title.innerText = item.question;
+    card.appendChild(title);
+
+    const optionsContainer = document.createElement("div");
+
+    item.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + index;
+
+        input.onclick = () => {
+            const allInputs = card.querySelectorAll("input");
+            allInputs.forEach(inp => inp.disabled = true);
+
+            const oldExp = card.querySelector(".explanation-box");
+            if (oldExp) oldExp.remove();
+
+            const allLabels = card.querySelectorAll(".option-label");
+            
+            allLabels.forEach((lbl, lblIndex) => {
+                if (lblIndex === item.answer) {
+                    lbl.classList.add("correct-ans");
+                }
+                if (lblIndex === i && i !== item.answer) {
+                    lbl.classList.add("wrong-ans");
+                }
+            });
+
+            const exp = document.createElement("div");
+            exp.className = "explanation-box";
+            exp.innerText = "Exp: " + item.explanation;
+            card.appendChild(exp);
+        };
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + opt));
+        optionsContainer.appendChild(label);
+    });
+
+    card.appendChild(optionsContainer);
+    quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>
